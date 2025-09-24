@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Results — Visual Search</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container">
+        <h1>Results</h1>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="grid">
+        <div class="card">
+          <h2>Query Image</h2>
+          <div class="img-wrap">
+            <img src="{{ query_image }}" alt="query image">
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Detections</h2>
+          {% if detections %}
+            <div class="badges">
+              {% for d in detections %}
+                <div class="badge">
+                  <strong>{{ d.label }}</strong>
+                  <div class="conf">{{ "%.2f"|format(d.conf) }}</div>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="muted">No detections (model missing or below threshold).</p>
+          {% endif %}
+        </div>
+
+        <div class="card full">
+          <h2>Recommendations</h2>
+          {% if recommendations %}
+            <div class="rec-grid">
+              {% for r in recommendations %}
+                <div class="rec-item">
+                  <img src="/{{ r.filename }}" alt="rec">
+                  <div class="score">{{ "%.3f"|format(r.score) }}</div>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="muted">No recommendations available. Add images to <code>sample_images/</code>.</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <p><a class="back" href="/">← Back</a></p>
+    </main>
+
+    <footer class="container footer">
+      <small>Assessment demo • Visual UI</small>
+    </footer>
+  </body>
+</html>

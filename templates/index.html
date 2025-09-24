@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Visual Search — Detect & Recommend</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container">
+        <h1>Visual Search — Detect & Recommend</h1>
+        <p class="muted">Upload an image to detect objects and get visually-similar recommendations.</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card upload-card">
+        <form method="post" action="/search" enctype="multipart/form-data" class="upload-form">
+          <input type="file" name="image" accept="image/*" required>
+          <button class="btn" type="submit">Search</button>
+        </form>
+
+        <div class="samples">
+          <h3>Try a sample image</h3>
+          <div class="sample-grid">
+            {% for s in samples %}
+              <a class="sample-item" href="/{{ s }}">
+                <img src="/{{ s }}" alt="sample">
+                <span class="small">{{ s.split('/')[-1] }}</span>
+              </a>
+            {% else %}
+              <p class="muted">No samples found. Put images in <code>sample_images/</code>.</p>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <small>Assessment demo • UI improved</small>
+    </footer>
+  </body>
+</html>
